@@ -15,7 +15,7 @@ The one reference every design skill in the family cites, instead of each skill 
 
 A contract so the skills agree on how they work, not on what any one product looks like. Each skill keeps its own method; this is the ground they stand on together.
 
-> **Status:** draft v0.1, for review. **Scope:** the whole tina4 UX family.
+> **Status:** draft v0.1, for review. **Scope:** the whole tina4 UX family. **Changes:** see section 12.
 
 ## 1. What this is, and is not
 
@@ -50,6 +50,8 @@ Every need has exactly one owner. A skill that notices something outside its rem
 | SEO and AI-search optimisation | **tina4-seo** | Semantic HTML that also serves a11y, to a11y |
 | Manual QA and UAT plans with results tracking | **tina4-test-plan** | Persona test scripts can seed it, from personas |
 
+*Two entries are target state: `feature-notes` is to be built as its own skill, and the research mode folds into `tina4-personas`. The other seven skills exist today.*
+
 ### Ruling: feature-notes is its own skill, not a mode of design-qa
 
 The verb decides it. feature-notes is generative: it writes what a feature should be and the states it must cover, before anyone builds. design-qa is evaluative: it judges a built screen against the system. Those are opposite ends of the lifecycle, so they get separate owners. The feature note is the agreed target that design-qa checks against. If feature-notes ever proves too thin to stand alone, it folds **up** into architect, which already enumerates states per flow, never **down** into QA.
@@ -73,9 +75,11 @@ The design record is the source of truth for decisions. A tracker or issue board
 
 Same words in every skill, so a finding reads the same whoever raised it.
 
-### Severity, three levels
+### Severity, for skills that rank findings
 
-- **Critical** - blocks a user, or breaks the brand promise or an accessibility floor. Fix before ship.
+Not every skill ranks findings: some size by effort (below), some mark coverage instead. A skill that does rank uses these three words, not its own. A skill that does not rank says so and leaves severity out.
+
+- **Critical** - blocks a user, or breaks the brand or an accessibility floor. Fix before ship.
 - **Major** - noticeably wrong against the system. Fix this cycle.
 - **Minor** - polish. Worth doing, not worth blocking on.
 
@@ -132,7 +136,7 @@ Ask in batches, with a cap per turn, then draft from what you have rather than s
 
 ## 8. The independent critic
 
-A skill does not mark its own homework. Before a sign-off that carries weight, a second pass with fresh eyes, a different or stronger model such as Fable, reviews the work. This matters most for the evaluative skills, design-qa and design-lint, and for this contract itself. The critic's job is to break the finding, not to agree with it.
+A skill does not mark its own homework. Before a sign-off that carries weight, a second pass with fresh eyes, from a different and stronger model, reviews the work. Each skill names the model it uses. This matters most for the evaluative skills, design-qa and design-lint, and for this contract itself. The critic's job is to break the finding, not to agree with it.
 
 ## 9. House style and output
 
@@ -146,20 +150,28 @@ A skill does not mark its own homework. Before a sign-off that carries weight, a
 ## 10. Engineering constraints
 
 - **Zero third-party dependencies** in generated tooling. No installs.
-- **Node 22** for scripts, **headless Chrome** for PDFs and screenshots.
+- **A current Node LTS** for scripts, **headless Chrome** for PDFs and screenshots. Each skill pins the exact version it needs.
 - **Generated, not hand-edited.** To change a generated report, change the source and rebuild.
 
 ## 11. Design principles core
 
-The generic design rules every skill assumes. The values that satisfy them live in each project's `DESIGN.md`.
+The generic design rules every skill assumes. The values that satisfy them live in each project's `DESIGN.md`. The accessibility rules here are the baseline every skill designs to; auditing conformance against them is `tina4-a11y`'s job, so they are a shared baseline, not a second owner.
 
-- **Every interactive view designs all its states:** empty, loading, error, success, permission, edge. A view with only the success state is unfinished.
+- **Every interactive view designs all its states:** empty, loading, error, success, permission, edge (the unusual but valid: long text, zero or huge values, a slow network). A view with only the success state is unfinished.
 - **Not by colour alone.** Every state and meaning carries a word or a shape as well as a colour.
 - **One primary action per view.** One filled button; everything else is quieter.
 - **Contrast is measured against the real background,** including tints, not against white by default.
 - **Focus is visible** and **targets are big enough:** a clear focus indicator, 24px minimum target, 44px on touch.
 - **Errors are recoverable and in words** beside the thing that failed, saying what to do next.
 
+## 12. How this contract changes
+
+This contract is one source, so a change to it changes every skill that cites it. To keep that safe:
+
+- **One owner** holds it, the design lead, and it changes by pull request, never edited in place without one.
+- **Each change bumps the version** in the status line, with a one-line note of what moved.
+- **Skills cite the contract by name and version,** so a skill written against v0.1 is not silently moved to v0.2. Re-pointing a skill at a newer version is a deliberate edit in that skill, not a side effect of editing this page.
+
 ---
 
-Draft v0.1 for review. Once settled, each design skill cites this file from its "siblings and boundaries" section, replacing the copies the skills carry today. The two rulings in section 2 are locked. Next review points: whether the severity and size words match what the skills already use, and whether any skill needs a boundary row not yet listed.
+Draft v0.1 for review. Once settled, each design skill cites this file from its "siblings and boundaries" section, replacing the copies the skills carry today. The two rulings in section 2 are locked. Open review point: whether any skill needs a boundary row not yet listed.
