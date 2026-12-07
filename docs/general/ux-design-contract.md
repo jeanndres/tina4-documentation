@@ -44,7 +44,7 @@ Every need has exactly one owner. A skill that notices something outside its rem
 | Who the users are, their jobs, coverage, walking the app as a role, and planning research to turn an assumption into a fact | **tina4-personas** | Journeys and flows, to architect. Brand and market research, to design |
 | Journeys, system flows, the completeness net, which features should exist and what is missing | **tina4-architect** | The brief for one specific feature, to feature-notes |
 | The forward brief for a single feature: its intended behaviour and the states it must cover, as the target QA later checks against | **feature-notes** | Evaluating the built screen, to design-qa. Per-flow completeness, to architect |
-| Evaluating a live screen against this project's design system | **tina4-design-qa** | Defining the system, to design. Generic AI-tells, to design-lint. WCAG depth, to a11y |
+| Evaluating a live screen against this project's design system | **tina4-design-qa** (formerly tina4-ux-review) | Defining the system, to design. Generic AI-tells, to design-lint. WCAG depth, to a11y |
 | Generic "this looks AI-generated" tells, with no project system needed | **tina4-design-lint** | Matching a specific DESIGN.md, to design-qa |
 | WCAG 2.1 AA conformance audit and fixes | **tina4-a11y** | Visual system match, to design-qa |
 | SEO and AI-search optimisation | **tina4-seo** | Semantic HTML that also serves a11y, to a11y |
