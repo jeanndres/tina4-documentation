@@ -30,9 +30,9 @@ Two things must be true first, in order.
 
 Every skill gets the same short block, near the top of its body, usually just before or in place of its "Siblings and boundaries" or "Degrees of freedom" heading.
 
-> **Shared contract.** This skill follows the Tina4 UX Shared Design Contract: `https://tina4.com/general/ux-design-contract`. It is the source of truth for the ownership map, the shared vocabulary (severity, sizing, the state set), evidence discipline, scope and safety, and the interaction conventions (gates, markers, degrees of freedom). Only this skill's own additions are listed below.
+> **Shared contract.** This skill follows the Tina4 UX Shared Design Contract, **v0.1**: `https://tina4.com/general/ux-design-contract`. It is the source of truth for the ownership map, the shared vocabulary (severity, sizing, the state set), evidence discipline, scope and safety, and the interaction conventions (gates, markers, degrees of freedom). Only this skill's own additions are listed below.
 
-After the citation, the skill keeps its own rules and nothing generic. The next section is the rule for deciding which is which.
+The contract requires skills to cite it **by name and version** (its section 12), so editing the contract page does not silently move every skill. Set the version to the contract's current version when you integrate (v0.1 today); re-pointing a skill at a newer version is then a deliberate edit in that skill, not automatic. After the citation, the skill keeps its own rules and nothing generic. The next section is the rule for deciding which is which.
 
 ## 3. The pattern: what moves out, what stays
 
@@ -85,7 +85,7 @@ Skills ship as versioned bundles under `docs/public/skills/<version>/<skill>/` w
 ## 7. Definition of done
 
 - [ ] The contract page is live at the cited URL, upstream.
-- [ ] Every design skill carries the one citation line.
+- [ ] Every design skill carries the one citation line, naming the contract version it was written against.
 - [ ] No skill still duplicates the ownership map, the severity words, the gate definition, the marker legend or the state set.
 - [ ] Each skill keeps only its own gates, marker, checks and thresholds.
 - [ ] feature-notes is re-homed as the per-feature brief; research-brief-builder is folded into personas.
